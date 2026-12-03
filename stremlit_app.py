@@ -1,23 +1,15 @@
 
+
 import streamlit as st
-import pandas as pd
-import joblib
+import sys
+import importlib.util
 
-st.set_page_config(
-    page_title="Telco Customer Churn Prediction",
-    layout="wide"
-)
+st.title("Telco Churn - Package Test")
 
-st.title("Telco Customer Churn Prediction")
-st.write("Predict customer churn using Machine Learning")
+st.write("Python version:", sys.version)
 
-# Load trained model
-@st.cache_resource
-def load_model():
-    model = joblib.load("churn_model.pkl")
-    return model
+packages = ["streamlit", "pandas", "joblib", "sklearn", "numpy"]
 
-model = load_model()
-
-st.success("Machine Learning model loaded successfully!")
-
+for package in packages:
+    installed = importlib.util.find_spec(package) is not None
+    st.write(f"{package}: {installed}")
