@@ -1,15 +1,34 @@
 
 
+
 import streamlit as st
+import subprocess
 import sys
 import importlib.util
 
-st.title("Telco Churn - Package Test")
+st.title("Telco Churn - Installation Test")
 
-st.write("Python version:", sys.version)
+result = subprocess.run(
+    [
+        sys.executable, "-m", "pip",
+        "install", "joblib", "scikit-learn"
+    ],
+    capture_output=True,
+    text=True
+)
 
-packages = ["streamlit", "pandas", "joblib", "sklearn", "numpy"]
+st.write("Installation return code:", result.returncode)
+st.code(result.stdout)
 
-for package in packages:
-    installed = importlib.util.find_spec(package) is not None
-    st.write(f"{package}: {installed}")
+if result.stderr:
+    st.code(result.stderr)
+
+st.write(
+    "Joblib installed:",
+    importlib.util.find_spec("joblib") is not None
+)
+
+st.write(
+    "Sklearn installed:",
+    importlib.util.find_spec("sklearn") is not None
+)
