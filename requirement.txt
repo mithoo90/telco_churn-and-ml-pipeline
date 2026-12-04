@@ -1,8 +1,8 @@
 
 
 
-streamlit
-pandas
-numpy
-joblib
-scikit-learn
+streamlit>=1.40
+scikit-learn==1.6.1
+joblib>=1.4
+numpy>=1.26,<2.3
+pandas>=2.2
