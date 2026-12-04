@@ -1,8 +1,7 @@
 
 
 
-
-  """Telco Customer Churn Predictor - Streamlit app.
+ """Telco Customer Churn Predictor - Streamlit app.
 
 Files expected in the SAME folder as this script:
     churn_rf_model.pkl, feature_columns.json
